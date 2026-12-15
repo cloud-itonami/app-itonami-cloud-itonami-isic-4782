@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4782
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.stallmarketvendingops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4782")
+  (:iri-base "https://itonami.cloud/ns/stall-market-vending-ops#")
+
+  (class :stall-market-vending-ops/StallPitch
+    (:extends [:kotoba/Resource])
+    (:implements [:stall-market-vending-ops/DomainGovernedArtifact])
+    (:primary-key :stall-market-vending-ops/entityId)
+    (:required [:stall-market-vending-ops/entityId :stall-market-vending-ops/pitchCode :stall-market-vending-ops/marketZone :stall-market-vending-ops/capacityUnits :stall-market-vending-ops/isActive :stall-market-vending-ops/lastInspectedAt])
+    (:invariant "A stall pitch must have at least one active staffing assignment and no unresolved critical quality concerns before it can operate.")
+    (:meaning "governor"))
+
+  (class :stall-market-vending-ops/TextileInventoryItem
+    (:extends [:kotoba/Resource])
+    (:implements [:stall-market-vending-ops/DomainGovernedArtifact])
+    (:primary-key :stall-market-vending-ops/entityId)
+    (:required [:stall-market-vending-ops/entityId :stall-market-vending-ops/skuCode :stall-market-vending-ops/category :stall-market-vending-ops/unitPrice :stall-market-vending-ops/quantityOnHand :stall-market-vending-ops/restockThreshold :stall-market-vending-ops/lastCountedAt])
+    (:invariant "An inventory item whose quantityOnHand falls below restockThreshold must have a pending or placed supply order within 48 hours.")
+    (:meaning "policy"))
+
+  (class :stall-market-vending-ops/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:stall-market-vending-ops/DomainGovernedArtifact])
+    (:primary-key :stall-market-vending-ops/entityId)
+    (:required [:stall-market-vending-ops/entityId :stall-market-vending-ops/orderCode :stall-market-vending-ops/vendorName :stall-market-vending-ops/totalAmount :stall-market-vending-ops/status :stall-market-vending-ops/placedAt :stall-market-vending-ops/expectedDeliveryAt])
+    (:invariant "No supply order may be placed against a vendor whose isCertified is false or whose reliabilityScore is below 0.6.")
+    (:meaning "gate"))
+
+  (class :stall-market-vending-ops/VendorRegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:stall-market-vending-ops/DomainGovernedArtifact])
+    (:primary-key :stall-market-vending-ops/entityId)
+    (:required [:stall-market-vending-ops/entityId :stall-market-vending-ops/vendorCode :stall-market-vending-ops/contactName :stall-market-vending-ops/reliabilityScore :stall-market-vending-ops/isCertified :stall-market-vending-ops/registeredAt])
+    (:invariant "A quality concern with severity 'critical' must be resolved within 24 hours or the associated stall pitch is automatically deactivated.")
+    (:meaning "rule"))
+
+  (class :stall-market-vending-ops/QualityConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:stall-market-vending-ops/DomainGovernedArtifact])
+    (:primary-key :stall-market-vending-ops/entityId)
+    (:required [:stall-market-vending-ops/entityId :stall-market-vending-ops/flagCode :stall-market-vending-ops/severity :stall-market-vending-ops/description :stall-market-vending-ops/isResolved :stall-market-vending-ops/raisedAt :stall-market-vending-ops/resolvedAt])
+    (:invariant "No two StallStaffingAssignment records for the same stallPitch may have overlapping shiftStart/shiftEnd windows.")
+    (:meaning "invariant"))
+
+  (class :stall-market-vending-ops/StallStaffingAssignment
+    (:extends [:kotoba/Resource])
+    (:implements [:stall-market-vending-ops/DomainGovernedArtifact])
+    (:primary-key :stall-market-vending-ops/entityId)
+    (:required [:stall-market-vending-ops/entityId :stall-market-vending-ops/staffName :stall-market-vending-ops/role :stall-market-vending-ops/shiftStart :stall-market-vending-ops/shiftEnd :stall-market-vending-ops/isOnDuty])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An assignment of a staff member to a stall pitch for a specific operating period."))
+
+  (relation :stall-market-vending-ops/stallPitchHasInventoryItem
+    (:from :stall-market-vending-ops/StallPitch)
+    (:to :stall-market-vending-ops/TextileInventoryItem)
+    (:foreign-key :stall-market-vending-ops/entityId))
+
+  (relation :stall-market-vending-ops/supplyOrderFulfilledByVendor
+    (:from :stall-market-vending-ops/SupplyOrder)
+    (:to :stall-market-vending-ops/VendorRegistryEntry)
+    (:foreign-key :stall-market-vending-ops/entityId))
+
+  (relation :stall-market-vending-ops/stallPitchHasQualityConcern
+    (:from :stall-market-vending-ops/StallPitch)
+    (:to :stall-market-vending-ops/QualityConcernFlag)
+    (:foreign-key :stall-market-vending-ops/entityId))
+
+  (relation :stall-market-vending-ops/stallPitchHasStaffingAssignment
+    (:from :stall-market-vending-ops/StallPitch)
+    (:to :stall-market-vending-ops/StallStaffingAssignment)
+    (:foreign-key :stall-market-vending-ops/entityId))
+
+  (relation :stall-market-vending-ops/supplyOrderIncludesInventoryItem
+    (:from :stall-market-vending-ops/SupplyOrder)
+    (:to :stall-market-vending-ops/TextileInventoryItem)
+    (:foreign-key :stall-market-vending-ops/entityId))
+
+  (action :stall-market-vending-ops/register-stall-pitch
+    (:target :stall-market-vending-ops/StallPitch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new stall pitch record with location, capacity and inspection metadata."))
+
+  (action :stall-market-vending-ops/update-inventory-count
+    (:target :stall-market-vending-ops/TextileInventoryItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a physical stock count update for a textile, clothing or footwear item."))
+
+  (action :stall-market-vending-ops/place-supply-order
+    (:target :stall-market-vending-ops/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new supply order linked to a registered vendor for goods replenishment."))
+
+  (action :stall-market-vending-ops/raise-quality-concern
+    (:target :stall-market-vending-ops/QualityConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flag a quality, safety or compliance issue observed at a stall pitch."))
+
+  (action :stall-market-vending-ops/assign-stall-staffing
+    (:target :stall-market-vending-ops/StallStaffingAssignment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign a staff member to a stall pitch for a defined shift period."))
+
+  (action :stall-market-vending-ops/resolve-quality-concern
+    (:target :stall-market-vending-ops/QualityConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a previously raised quality concern as resolved with resolution metadata."))
+
+)
