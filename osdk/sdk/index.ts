@@ -1,23 +1,16 @@
-export {
-  assignStallStaffing,
-  placeSupplyOrder,
-  raiseQualityConcern,
-  registerStallPitch,
-  resolveQualityConcern,
-  updateInventoryCount,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  QualityConcernFlag,
-  StallPitch,
-  StallStaffingAssignment,
-  SupplyOrder,
-  TextileInventoryItem,
-  VendorRegistryEntry,
+  RepositoryAnchor,
+  Isic4782ConceptNode,
+  Isic4782CrosswalkEdge,
+  Isic4782Receipt,
+  Isic4782SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

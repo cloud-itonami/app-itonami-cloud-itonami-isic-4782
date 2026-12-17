@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StallPitch } from './StallPitch.js';
-import type { SupplyOrder } from './SupplyOrder.js';
+import type { Isic4782SchemeEntry } from './Isic4782SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TextileInventoryItem {
+export namespace Isic4782Receipt {
   export type PropertyKeys =
-    | 'category'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastCountedAt'
-    | 'quantityOnHand'
-    | 'restockThreshold'
-    | 'skuCode'
-    | 'unitPrice'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly stallPitch: $SingleLinkAccessor<StallPitch>;
-    readonly supplyOrder: $SingleLinkAccessor<SupplyOrder>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4782SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Category'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly category: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,12 +58,6 @@ export namespace TextileInventoryItem {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,33 +70,39 @@ export namespace TextileInventoryItem {
     /**
      *   property status: active
      *
-     *   display name: 'LastCountedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastCountedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuantityOnHand'
+     *   display name: 'ReceiptId'
      */
-    readonly quantityOnHand: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RestockThreshold'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly restockThreshold: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SkuCode'
+     *   display name: 'RootCid'
      */
-    readonly skuCode: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitPrice'
+     *   display name: 'SchemeEntryId'
      */
-    readonly unitPrice: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace TextileInventoryItem {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TextileInventoryItem, TextileInventoryItem.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4782Receipt, Isic4782Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TextileInventoryItem.Props = keyof TextileInventoryItem.Props,
-  > = $Osdk.Instance<TextileInventoryItem, OPTIONS, K>;
+    K extends keyof Isic4782Receipt.Props = keyof Isic4782Receipt.Props,
+  > = $Osdk.Instance<Isic4782Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TextileInventoryItem.Props = keyof TextileInventoryItem.Props,
+    K extends keyof Isic4782Receipt.Props = keyof Isic4782Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TextileInventoryItem extends $ObjectTypeDefinition {
+export interface Isic4782Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TextileInventoryItem';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4782Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TextileInventoryItem.ObjectSet;
-    props: TextileInventoryItem.Props;
-    linksType: TextileInventoryItem.Links;
-    strictProps: TextileInventoryItem.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TextileInventoryItem';
-    description: 'A finished textile, garment or footwear article tracked in stall inventory.';
-    displayName: 'Textile Inventory Item';
+    objectSet: Isic4782Receipt.ObjectSet;
+    props: Isic4782Receipt.Props;
+    linksType: Isic4782Receipt.Links;
+    strictProps: Isic4782Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4782Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4782.';
+    displayName: 'ISIC-4782 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface TextileInventoryItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      stallPitch: $ObjectMetadata.Link<StallPitch, false>;
-      supplyOrder: $ObjectMetadata.Link<SupplyOrder, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic4782SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Category'
+       *   display name: 'CanonicalTargetId'
        */
-      category: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,12 +193,6 @@ export interface TextileInventoryItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -207,33 +205,39 @@ export interface TextileInventoryItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastCountedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastCountedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuantityOnHand'
+       *   display name: 'ReceiptId'
        */
-      quantityOnHand: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RestockThreshold'
+       *   display name: 'RepositoryAnchorId'
        */
-      restockThreshold: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SkuCode'
+       *   display name: 'RootCid'
        */
-      skuCode: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitPrice'
+       *   display name: 'SchemeEntryId'
        */
-      unitPrice: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface TextileInventoryItem extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TextileInventoryItem';
+    rid: 'ri.Isic4782Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TextileInventoryItem = {
+export const Isic4782Receipt = {
   type: 'object',
-  apiName: 'TextileInventoryItem',
+  apiName: 'Isic4782Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TextileInventoryItem',
+    rid: 'ri.Isic4782Receipt',
   },
-} satisfies TextileInventoryItem & { internalDoNotUseMetadata: { rid: string } } as TextileInventoryItem;
+} satisfies Isic4782Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4782Receipt;
